@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffdde1;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: #6a1b4d;
+    text-align: center;
+}
+
+#container {
+    padding: 60px 20px;
+    z-index: 2;
+    position: relative;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+#valentine {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+#message {
+    max-width: 650px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 2;
+    background: rgba(255,255,255,0.35);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    min-height: 250px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #c2185b;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.heart, .star {
+    position: fixed;
+    color: #fff;
+    opacity: 0.6;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.star {
+    color: #fff;
+    font-size: 12px;
+    opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="container">
+<div id="valentine">Happy Valentine's Day ❤️</div>
+<h1>إلى جومانا 🤍</h1>
+
+<div id="message"></div>
+
+<button onclick="addHearts()">اضغطي هنا</button>
+</div>
+
+<script>
+// رسالة الحب مقسمة كلمات للكشف التدريجي
+const messageText = `جومانا…
+من أول لحظة دخلتي حياتي وأنا حسيت إن الدنيا بقت أهدى وأجمل.
+وجودك مش بس بيغير يومي… ده بيغيرني أنا شخصيًا للأحسن.
+
+بحب طريقتك، ضحكتك، كلامك، وحتى زعلك.
+بحب إنك أقرب حد لقلبي، وإنك الشخص اللي بحكي له كل حاجة من غير خوف.
+
+إنتي مش مجرد حبيبتي…
+إنتي راحتي، أماني، وحلمي اللي بدعي ربنا يفضّل معايا طول العمر.
+
+لو كان الحب كلمة، فأنتي معناها.
+ولو كان الأمان إحساس، فأنتي مصدره.
+
+وعد مني إني أفضّل جنبك، أساندك، وأختارك كل يوم من غير تردد.
+
+بحبك يا جومانا ❤️
+وهفضل أحبك أكتر كل يوم.`;
+
+const messageDiv = document.getElementById("message");
+let index = 0;
+
+function typeMessage() {
+    if(index < messageText.length){
+        messageDiv.innerHTML += messageText.charAt(index);
+        index++;
+        setTimeout(typeMessage, 50);
+    }
+}
+typeMessage();
+
+// قلوب متطايرة
+function addHearts() {
+    for(let i=0;i<10;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "🤍";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = (Math.random()*25+15)+"px";
+        heart.style.animationDuration = (Math.random()*5+3) + "s";
+        document.body.appendChild(heart);
+        animateHeart(heart);
+    }
+}
+
+function animateHeart(el){
+    let pos = window.innerHeight;
+    const id = setInterval(() => {
+        pos -= 2;
+        el.style.top = pos+"px";
+        if(pos < -50){ el.remove(); clearInterval(id); }
+    },20);
+}
+
+// نجوم خلفية
+for(let i=0;i<60;i++){
+    const star = document.createElement("div");
+    star.classList.add("star");
+    star.innerHTML = "★";
+    star.style.left = Math.random()*100 + "vw";
+    star.style.top = Math.random()*100 + "vh";
+    star.style.fontSize = (Math.random()*10+8) + "px";
+    document.body.appendChild(star);
+}
+
+// زر تغيير لون الخلفية عشوائي
+document.querySelector("button").addEventListener("click",()=>{
+    const colors = ["#ffdde1","#fceabb","#fad0c4","#fbc2eb","#fcd3e1"];
+    document.body.style.background = colors[Math.floor(Math.random()*colors.length)];
+});
+</script>
+
+</body>
+</html>
